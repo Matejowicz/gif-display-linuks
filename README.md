@@ -1,197 +1,45 @@
-🎞️ GIF Display Linux & Windows
+GIF Display Linux & Windows
 
-Display animated GIFs in multiple independent windows.
+GIF Display is a Python application for displaying animated GIF files in separate, independent windows.
 
-GIF Display is a lightweight desktop application written in Python and PyQt6. It allows you to open animated GIF files in separate windows, launch multiple instances of the same animation, and display several GIFs simultaneously.
+The application allows users to open multiple GIF animations at the same time. Every GIF is displayed in its own window, and the same GIF file can be opened repeatedly.
 
-Designed for Linux and Windows.
+The project is designed for Linux and Windows.
 
----
+Features
 
-✨ Features
+- Display animated GIF files in separate windows.
+- Open multiple GIF windows simultaneously.
+- Open the same GIF file multiple times.
+- Start GIF animations manually using the RUN GIF button.
+- Each click on RUN GIF opens another independent window.
+- Close GIF windows independently.
+- Resize GIF windows manually.
+- Maintain separate animation windows.
+- Simple graphical interface built with PyQt6.
 
-- 🖼️ Add multiple GIF files.
-- 🚀 Open animations in separate windows.
-- 🔁 Launch the same GIF multiple times.
-- 🎬 Display multiple animations simultaneously.
-- 🪟 Move and resize GIF windows independently.
-- 🔍 Preserve GIF aspect ratio when resizing.
-- 🌫️ Transparent window backgrounds.
-- ⚡ Smooth GIF animation playback.
-- 💾 Save the GIF file list between sessions.
-- 🐧 Linux support.
-- 🪟 Windows support.
+Supported Operating Systems
 
----
+- Linux (including Ubuntu)
+- Windows 10
+- Windows 11
 
-🖥️ Screenshots
+Technologies
 
-Screenshots of the application will be added here.
-
----
-
-🛠️ Technologies
-
-Technology| Purpose
-Python 3| Main programming language
-PyQt6| Graphical user interface
-QMovie| GIF animation playback
-PyInstaller| Creating Windows executable files
-Pillow| Optional image processing
-
----
-
-📋 Requirements
-
-- Python 3
-- pip
+- Python
 - PyQt6
+- QMovie
+- PyInstaller (for building Windows executables)
+- Pillow (optional dependency for potential future image-processing features)
 
-Additional dependencies are listed in "requirements.txt".
+Requirements
 
----
+- Python 3.10 or newer
+- PyQt6
+- PyInstaller (optional, required only to build a Windows executable)
+- Pillow (optional)
 
-🐧 Installation on Linux
-
-1. Install Python and required tools
-
-On Ubuntu, open a terminal:
-
-sudo apt update
-sudo apt install python3 python3-pip python3-venv
-
-2. Clone the repository
-
-git clone https://github.com/YOUR_USERNAME/gif-display-linuks.git
-
-Replace "YOUR_USERNAME" with your GitHub username.
-
-3. Enter the project directory
-
-cd gif-display-linuks
-
-4. Create a virtual environment
-
-python3 -m venv .venv
-source .venv/bin/activate
-
-5. Install dependencies
-
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-
-6. Run the application
-
-python gif_display.py
-
----
-
-🪟 Installation on Windows
-
-1. Install Python
-
-Download Python from:
-
-https://www.python.org/downloads/windows/
-
-During installation, enable:
-
-Add Python to PATH
-
-2. Clone the repository
-
-Open PowerShell:
-
-git clone https://github.com/YOUR_USERNAME/gif-display-linuks.git
-
-3. Enter the project directory
-
-cd gif-display-linuks
-
-4. Create a virtual environment
-
-py -m venv .venv
-
-5. Activate the environment
-
-.venv\Scripts\Activate.ps1
-
-6. Install dependencies
-
-py -m pip install --upgrade pip
-py -m pip install -r requirements.txt
-
-7. Run the application
-
-py gif_display_windows.py
-
----
-
-📦 Dependencies
-
-All Python dependencies are listed in:
-
-"requirements.txt"
-
-Install them using:
-
-python -m pip install -r requirements.txt
-
-Current dependencies:
-
-- PyQt6 – graphical interface and GIF playback.
-- PyInstaller – creating standalone executable files.
-- Pillow – optional image processing.
-
----
-
-🎮 How to Use
-
-1. Launch the application.
-2. Click Add GIF to select GIF files.
-3. Select a GIF from the list.
-4. Click RUN GIF to open an animation window.
-5. Click RUN GIF again to open another independent window.
-6. Repeat to display multiple animations simultaneously.
-
-Multiple GIF Windows
-
-You can:
-
-- Open different GIF files in separate windows.
-- Open the same GIF multiple times.
-- Display several animations simultaneously.
-- Move and resize each window independently.
-
-Closing one GIF window does not close the other animation windows.
-
----
-
-🏗️ Creating a Windows Executable
-
-You can package the Windows application into a standalone ".exe" file using PyInstaller.
-
-Run these commands in Windows PowerShell.
-
-1. Install PyInstaller
-
-py -m pip install pyinstaller
-
-2. Build the executable
-
-py -m PyInstaller --onefile --windowed --name GIF-Display-Windows gif_display_windows.py
-
-3. Find the executable
-
-The generated file will be located in:
-
-dist/GIF-Display-Windows.exe
-
-Build the executable on Windows to produce a Windows application.
-
----
-
-📁 Project Structure
+Project Structure
 
 gif-display-linuks/
 │
@@ -200,77 +48,107 @@ gif-display-linuks/
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
-├── .gitignore
 │
-├── build/
-└── dist/
+└── gif_config_windows.json
 
----
+The Windows configuration file is created by the application when needed.
 
-🚧 Future Improvements
+Installation
 
-Planned features and possible improvements:
+Linux
 
-- [ ] Individual pause and resume controls.
-- [ ] GIF playback speed control.
-- [ ] Remember window positions and sizes.
-- [ ] Save individual GIF settings.
-- [ ] More window customization options.
-- [ ] Improved GIF management.
-- [ ] Linux executable packaging.
-- [ ] Windows installer.
+1. Install Python 3 and pip.
+2. Open a terminal in the project directory.
+3. Install the dependencies:
 
----
+python3 -m pip install -r requirements.txt
 
-🤝 Contributing
+4. Run the application:
 
-Suggestions and bug reports are welcome.
+python3 gif_display.py
 
-Please open an issue to report bugs or suggest improvements.
+Windows
 
-Contributions and public distribution of modified versions must comply with the project's custom license.
+1. Install Python.
+2. Open Command Prompt or PowerShell in the project directory.
+3. Install the dependencies:
 
----
+py -m pip install -r requirements.txt
 
-📄 License
+4. Run the application:
+
+py gif_display_windows.py
+
+Building a Windows Executable
+
+The Windows version can be packaged into a standalone executable using PyInstaller.
+
+Run this command in the project directory:
+
+py -m PyInstaller --onefile --windowed --name GIF-Display-Windows gif_display_windows.py
+
+After the build process finishes, the executable should be available in the "dist" directory.
+
+How to Use
+
+1. Start the application.
+2. Add GIF files to the application list.
+3. Select the GIF you want to display.
+4. Click RUN GIF.
+5. Click RUN GIF again to open another window with the same GIF or select a different GIF.
+6. Resize each window manually if needed.
+7. Close individual windows whenever you want.
+
+Independent GIF Windows
+
+Each GIF animation runs in its own window.
+
+Opening another GIF does not replace an already opened window.
+
+You can display several animations simultaneously and control their windows independently.
+
+The application uses manual launching: clicking RUN GIF opens one new GIF window.
+
+Configuration
+
+The Windows version uses a configuration file named:
+
+gif_config_windows.json
+
+This file stores the GIF file list used by the application.
+
+License
 
 This project is distributed under the GIF Display Custom License 1.0.
 
-Permitted use
+The license allows:
 
-- Personal and non-commercial use.
-- Running the application on Linux and Windows.
-- Private modification of the source code.
-- Creating personal backups.
+- Private use.
+- Non-commercial use.
+- Private modifications for personal purposes.
 
-Restrictions
+Without written permission from the author, the following activities are prohibited:
 
-Without prior written permission from the copyright owner, you may not:
+- Selling the original application.
+- Selling modified versions.
+- Publicly distributing modified versions.
+- Publishing modified versions as your own work.
+- Removing or changing the original author attribution.
 
-- Sell the original software or modified versions.
-- Publicly distribute modified versions.
-- Publish modified versions as your own project.
-- Incorporate the software into a paid product.
-- Use the software commercially.
+The original author must be credited.
 
-The original copyright owner retains the rights to the original software.
+See the "LICENSE" file for the complete license terms.
 
-Third-party libraries and dependencies remain subject to their own licenses.
-
-For complete terms, see the "LICENSE" (LICENSE) file.
-
-For commercial licensing or distribution permissions, contact the copyright owner.
-
----
-
-👨‍💻 Author
+Author
 
 Matejowicz
 
 Creator and developer of GIF Display Linux & Windows.
 
-Made with 🐍 Python and ❤️ PyQt6.
+Made with Python and PyQt6.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+Project: GIF Display Linux & Windows
+
+Version: 1.0
