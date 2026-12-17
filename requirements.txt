@@ -1,0 +1,8 @@
+# GUI and GIF animation
+PyQt6>=6.6.0
+
+# Build Windows executable
+pyinstaller>=6.0.0
+
+# Image processing (optional, for future features)
+Pillow>=10.0.0
