@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
     QListWidget,
     QFileDialog,
     QVBoxLayout,
+    QHBoxLayout,
     QMessageBox,
 )
 
@@ -57,6 +58,67 @@ class GIFLabel(QWidget):
         painter.drawPixmap(x, y, scaled)
 
 
+class PasekPrzesuwania(QWidget):
+
+    def __init__(self, nazwa):
+        super().__init__()
+
+        self._pozycja_przeciagniecia = None
+        self.setFixedHeight(38)
+        self.setCursor(Qt.CursorShape.SizeAllCursor)
+        self.setStyleSheet(
+            "background-color: rgb(28, 33, 43);"
+            "border-bottom: 2px solid rgb(0, 184, 217);"
+        )
+
+        etykieta = QLabel(f"PRZESUŃ OKNO   |   {nazwa}")
+        etykieta.setAttribute(
+            Qt.WidgetAttribute.WA_TransparentForMouseEvents
+        )
+        etykieta.setStyleSheet(
+            "color: white;"
+            "background: transparent;"
+            "font-weight: bold;"
+        )
+
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(12, 0, 12, 2)
+        layout.addWidget(etykieta)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._pozycja_przeciagniecia = (
+                event.globalPosition().toPoint()
+                - self.window().frameGeometry().topLeft()
+            )
+            event.accept()
+            return
+
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if (
+            self._pozycja_przeciagniecia is not None
+            and event.buttons() & Qt.MouseButton.LeftButton
+        ):
+            self.window().move(
+                event.globalPosition().toPoint()
+                - self._pozycja_przeciagniecia
+            )
+            event.accept()
+            return
+
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._pozycja_przeciagniecia = None
+            event.accept()
+            return
+
+        super().mouseReleaseEvent(event)
+
+
 class OknoGIF(QWidget):
 
     zamkniete = pyqtSignal(object)
@@ -70,6 +132,10 @@ class OknoGIF(QWidget):
             f"GIF Display - {Path(sciezka).name}"
         )
 
+        self.setWindowFlags(
+            self.windowFlags()
+            | Qt.WindowType.FramelessWindowHint
+        )
         self.setAttribute(
             Qt.WidgetAttribute.WA_TranslucentBackground
         )
@@ -90,12 +156,19 @@ class OknoGIF(QWidget):
             rozmiar = QSize(400, 300)
 
         self.label = GIFLabel(self.movie)
+        self.pasek = PasekPrzesuwania(Path(sciezka).name)
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.pasek)
         layout.addWidget(self.label)
 
-        self.resize(rozmiar)
+        self.resize(
+            QSize(
+                rozmiar.width(),
+                rozmiar.height() + self.pasek.height()
+            )
+        )
 
         self.movie.start()
 
